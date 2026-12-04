@@ -2,7 +2,7 @@
 """
 Script de despliegue FTP automatizado para Translúcido (transapp).
 Sube cambios a producción dividiendo el código en:
-  - Core Laravel -> app_transapp/ (o REMOTE_CORE_DIR configurado)
+  - Core Laravel -> transsapp/ (o REMOTE_CORE_DIR configurado)
   - Assets públicos (public/) -> public_html/ (o REMOTE_PUBLIC_DIR configurado)
 """
 
@@ -58,7 +58,7 @@ def load_config():
         "FTP_PASS": "",
         "FTP_PORT": "21",
         "FTP_SSL": "false",
-        "REMOTE_CORE_DIR": "app_transapp",
+        "REMOTE_CORE_DIR": "transsapp",
         "REMOTE_PUBLIC_DIR": "public_html",
     }
     if not os.path.exists(CONFIG_FILE):
@@ -83,7 +83,7 @@ FTP_PORT=21
 FTP_SSL=false
 
 # Rutas en el servidor de hosting
-REMOTE_CORE_DIR=app_transapp
+REMOTE_CORE_DIR=transsapp
 REMOTE_PUBLIC_DIR=public_html
 """
     with open(CONFIG_FILE, "w", encoding="utf-8") as f:
