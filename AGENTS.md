@@ -2,7 +2,7 @@
 
 ## Entorno Local
 - **PHP:** 8.5 (`php@^8.2` requerido) ejecutado con Laravel Valet (`.valetphprc` con `php@8.5`).
-- **Base de Datos:** MySQL local base `transapp` (usuario `root`, sin contraseña).
+- **Base de Datos:** MySQL local base `translucido_db` (usuario `root`, sin contraseña).
 - **Dominio local:** `http://transapp.test` (panel administrativo Filament en `http://transapp.test/admin`).
 
 ## Flujo de Git y Ramas
