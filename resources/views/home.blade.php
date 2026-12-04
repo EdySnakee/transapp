@@ -78,463 +78,80 @@
 
 
         {{-- EMISIONES DE LA REVISTA --}}
-{{-- EMISIONES DE LA REVISTA --}}
+        @php
+            $editions = [
+                [
+                    'number' => 'Edición #01',
+                    'date' => 'Dic 2024',
+                    'title' => 'La esencia será siempre la misma',
+                    'cover' => 'images/revistas/portada-01.jpg',
+                    'pdf' => 'revistas/1REV.pdf',
+                ],
+                [
+                    'number' => 'Edición #02',
+                    'date' => 'Feb 2025',
+                    'title' => 'Amor y Amistad',
+                    'cover' => 'images/revistas/portada-02.jpg',
+                    'pdf' => 'revistas/2REV.pdf',
+                ],
+                [
+                    'number' => 'Edición #03',
+                    'date' => 'Mar 2025',
+                    'title' => 'Nueva Masculinidad Trans',
+                    'cover' => 'images/revistas/portada-03.jpg',
+                    'pdf' => 'revistas/3REV.pdf',
+                ],
+                [
+                    'number' => 'Edición #04',
+                    'date' => 'Jun 2025',
+                    'title' => 'Mujeres y hombres trans juntos',
+                    'cover' => 'images/revistas/portada-04.jpg',
+                    'pdf' => 'revistas/4REV.pdf',
+                ],
+                [
+                    'number' => 'Edición #05',
+                    'date' => 'Dic 2025',
+                    'title' => '1 Año · Nuevos Hombres',
+                    'cover' => 'images/revistas/portada-05.jpg',
+                    'pdf' => 'revistas/5REV.pdf',
+                ],
+                [
+                    'number' => 'Edición #06',
+                    'date' => 'Jun 2026',
+                    'title' => 'Edición Mundial 2026',
+                    'cover' => 'images/revistas/portada-06.jpg',
+                    'pdf' => 'revistas/v6/6TA.pdf',
+                ],
+            ];
+        @endphp
 
-<section class="sections">
-
-    <div class="section-heading-row">
-        <h2 class="section-title">Ediciones Publicadas</h2>
-
-        <a href="#" class="section-link">
-            Ver archivo completo
-        </a>
-    </div>
-
-    <div class="sections-grid">
-
-        {{-- REVISTA 01 --}}
-        <a href="{{ asset('revistas/1REV.pdf') }}"
-            target="_blank"
-            class="section-card"
-            style="
-                text-decoration:none;
-                position:relative;
-                overflow:hidden;
-                border-radius:28px;
-                min-height:420px;
-                display:flex;
-                align-items:flex-end;
-                padding:0;
-                background:
-                    radial-gradient(circle at top left, rgba(255,255,255,.08), transparent 35%),
-                    linear-gradient(135deg, #18181b 0%, #09090b 100%);
-                border:1px solid rgba(255,255,255,.08);
-                box-shadow:0 15px 40px rgba(0,0,0,.35);
-                transition:.3s ease;
-            ">
-
-            <div style="
-                position:absolute;
-                inset:0;
-                background:
-                    linear-gradient(
-                        to top,
-                        rgba(0,0,0,.85),
-                        rgba(0,0,0,.25)
-                    );
-            "></div>
-
-            <div style="
-                position:absolute;
-                top:22px;
-                left:22px;
-                width:70px;
-                height:70px;
-                border-radius:20px;
-                background:rgba(255,255,255,.06);
-                backdrop-filter:blur(10px);
-                display:flex;
-                align-items:center;
-                justify-content:center;
-                font-size:1.8rem;
-                color:white;
-                border:1px solid rgba(255,255,255,.08);
-            ">
-                📖
+        <section class="sections">
+            <div class="section-heading-row">
+                <h2 class="section-title">Ediciones Publicadas</h2>
+                <a href="{{ asset('revistas/v6/6TA.pdf') }}" target="_blank" rel="noopener" class="section-link">
+                    Leer última edición
+                </a>
             </div>
 
-            <div style="
-                position:relative;
-                z-index:2;
-                padding:2rem;
-                width:100%;
-            ">
-
-                <div style="
-                    color:#a1a1aa;
-                    font-size:.78rem;
-                    letter-spacing:2px;
-                    text-transform:uppercase;
-                    margin-bottom:.8rem;
-                ">
-                    Edición #01
-                </div>
-
-                <div style="
-                    color:white;
-                    font-size:2rem;
-                    font-weight:700;
-                    line-height:1.1;
-                    margin-bottom:1rem;
-                ">
-                    Primavera Renacimiento
-                </div>
-
-                <div style="
-                    color:rgba(255,255,255,.72);
-                    font-size:.95rem;
-                    line-height:1.7;
-                    margin-bottom:1.7rem;
-                ">
-                    Cuerpos suaves en un mundo duro.
-                </div>
-
-                <div style="
-                    display:inline-flex;
-                    align-items:center;
-                    gap:.6rem;
-                    background:white;
-                    color:black;
-                    padding:.85rem 1.2rem;
-                    border-radius:14px;
-                    font-size:.9rem;
-                    font-weight:600;
-                ">
-                    Leer revista →
-                </div>
-
+            <div class="editions-grid">
+                @foreach ($editions as $edition)
+                    <a href="{{ asset($edition['pdf']) }}" target="_blank" rel="noopener" class="edition-card">
+                        <div class="edition-cover-wrap">
+                            <img src="{{ asset($edition['cover']) }}"
+                                alt="Portada Translúcido {{ $edition['number'] }} — {{ $edition['title'] }}"
+                                class="edition-cover" loading="lazy">
+                        </div>
+                        <div class="edition-meta">
+                            <div class="edition-meta-top">
+                                <span class="edition-number">{{ $edition['number'] }}</span>
+                                <span class="edition-date">{{ $edition['date'] }}</span>
+                            </div>
+                            <span class="edition-cta">Leer PDF →</span>
+                        </div>
+                    </a>
+                @endforeach
             </div>
-        </a>
-
-
-        {{-- REVISTA 02 --}}
-        <a href="{{ asset('revistas/2REV.pdf') }}"
-            target="_blank"
-            class="section-card"
-            style="
-                text-decoration:none;
-                position:relative;
-                overflow:hidden;
-                border-radius:28px;
-                min-height:420px;
-                display:flex;
-                align-items:flex-end;
-                padding:0;
-                background:
-                    radial-gradient(circle at top right, rgba(96,165,250,.15), transparent 40%),
-                    linear-gradient(135deg, #111827 0%, #030712 100%);
-                border:1px solid rgba(255,255,255,.08);
-                box-shadow:0 15px 40px rgba(0,0,0,.35);
-            ">
-
-            <div style="position:relative; z-index:2; padding:2rem; width:100%;">
-
-                <div style="
-                    width:70px;
-                    height:70px;
-                    border-radius:20px;
-                    background:rgba(255,255,255,.06);
-                    display:flex;
-                    align-items:center;
-                    justify-content:center;
-                    font-size:1.8rem;
-                    margin-bottom:2rem;
-                    border:1px solid rgba(255,255,255,.08);
-                ">
-                    🌤️
-                </div>
-
-                <div style="
-                    color:#93c5fd;
-                    font-size:.78rem;
-                    letter-spacing:2px;
-                    text-transform:uppercase;
-                    margin-bottom:.8rem;
-                ">
-                    Edición #02
-                </div>
-
-                <div style="
-                    color:white;
-                    font-size:2rem;
-                    font-weight:700;
-                    line-height:1.1;
-                    margin-bottom:1rem;
-                ">
-                    Verano de Transiciones
-                </div>
-
-                <div style="
-                    color:rgba(255,255,255,.72);
-                    font-size:.95rem;
-                    line-height:1.7;
-                    margin-bottom:1.7rem;
-                ">
-                    El derecho al sol y a la visibilidad.
-                </div>
-
-                <div style="
-                    display:inline-flex;
-                    align-items:center;
-                    gap:.6rem;
-                    background:#60a5fa;
-                    color:white;
-                    padding:.85rem 1.2rem;
-                    border-radius:14px;
-                    font-size:.9rem;
-                    font-weight:600;
-                ">
-                    Abrir PDF →
-                </div>
-
-            </div>
-        </a>
-
-
-        {{-- REVISTA 03 --}}
-        <a href="{{ asset('revistas/3REV.pdf') }}"
-            target="_blank"
-            class="section-card"
-            style="
-                text-decoration:none;
-                position:relative;
-                overflow:hidden;
-                border-radius:28px;
-                min-height:420px;
-                display:flex;
-                align-items:flex-end;
-                padding:0;
-                background:
-                    radial-gradient(circle at bottom left, rgba(251,191,36,.12), transparent 35%),
-                    linear-gradient(135deg, #1c1917 0%, #0c0a09 100%);
-                border:1px solid rgba(255,255,255,.08);
-                box-shadow:0 15px 40px rgba(0,0,0,.35);
-            ">
-
-            <div style="position:relative; z-index:2; padding:2rem; width:100%;">
-
-                <div style="
-                    width:70px;
-                    height:70px;
-                    border-radius:20px;
-                    background:rgba(255,255,255,.06);
-                    display:flex;
-                    align-items:center;
-                    justify-content:center;
-                    font-size:1.8rem;
-                    margin-bottom:2rem;
-                    border:1px solid rgba(255,255,255,.08);
-                ">
-                    🍂
-                </div>
-
-                <div style="
-                    color:#facc15;
-                    font-size:.78rem;
-                    letter-spacing:2px;
-                    text-transform:uppercase;
-                    margin-bottom:.8rem;
-                ">
-                    Edición #03
-                </div>
-
-                <div style="
-                    color:white;
-                    font-size:2rem;
-                    font-weight:700;
-                    line-height:1.1;
-                    margin-bottom:1rem;
-                ">
-                    Otoño de Cuidados
-                </div>
-
-                <div style="
-                    color:rgba(255,255,255,.72);
-                    font-size:.95rem;
-                    line-height:1.7;
-                    margin-bottom:1.7rem;
-                ">
-                    Tejiendo redes, salud hormonal y emocional.
-                </div>
-
-                <div style="
-                    display:inline-flex;
-                    align-items:center;
-                    gap:.6rem;
-                    background:#facc15;
-                    color:black;
-                    padding:.85rem 1.2rem;
-                    border-radius:14px;
-                    font-size:.9rem;
-                    font-weight:600;
-                ">
-                    Leer edición →
-                </div>
-
-            </div>
-        </a>
-
-
-        {{-- REVISTA 04 --}}
-        <a href="{{ asset('revistas/4REV.pdf') }}"
-            target="_blank"
-            class="section-card"
-            style="
-                text-decoration:none;
-                position:relative;
-                overflow:hidden;
-                border-radius:28px;
-                min-height:420px;
-                display:flex;
-                align-items:flex-end;
-                padding:0;
-                background:
-                    radial-gradient(circle at top left, rgba(192,132,252,.15), transparent 35%),
-                    linear-gradient(135deg, #172554 0%, #020617 100%);
-                border:1px solid rgba(255,255,255,.08);
-                box-shadow:0 15px 40px rgba(0,0,0,.35);
-            ">
-
-            <div style="position:relative; z-index:2; padding:2rem; width:100%;">
-
-                <div style="
-                    width:70px;
-                    height:70px;
-                    border-radius:20px;
-                    background:rgba(255,255,255,.06);
-                    display:flex;
-                    align-items:center;
-                    justify-content:center;
-                    font-size:1.8rem;
-                    margin-bottom:2rem;
-                    border:1px solid rgba(255,255,255,.08);
-                ">
-                    🌌
-                </div>
-
-                <div style="
-                    color:#c084fc;
-                    font-size:.78rem;
-                    letter-spacing:2px;
-                    text-transform:uppercase;
-                    margin-bottom:.8rem;
-                ">
-                    Edición #04
-                </div>
-
-                <div style="
-                    color:white;
-                    font-size:2rem;
-                    font-weight:700;
-                    line-height:1.1;
-                    margin-bottom:1rem;
-                ">
-                    Ecos de Medianoche
-                </div>
-
-                <div style="
-                    color:rgba(255,255,255,.72);
-                    font-size:.95rem;
-                    line-height:1.7;
-                    margin-bottom:1.7rem;
-                ">
-                    Historias íntimas entre luces y sombras.
-                </div>
-
-                <div style="
-                    display:inline-flex;
-                    align-items:center;
-                    gap:.6rem;
-                    background:#c084fc;
-                    color:white;
-                    padding:.85rem 1.2rem;
-                    border-radius:14px;
-                    font-size:.9rem;
-                    font-weight:600;
-                ">
-                    Explorar →
-                </div>
-
-            </div>
-        </a>
-
-
-        {{-- REVISTA 05 --}}
-        <a href="{{ asset('revistas/5REV.pdf') }}"
-            target="_blank"
-            class="section-card"
-            style="
-                text-decoration:none;
-                position:relative;
-                overflow:hidden;
-                border-radius:28px;
-                min-height:420px;
-                display:flex;
-                align-items:flex-end;
-                padding:0;
-                background:
-                    radial-gradient(circle at top right, rgba(16,185,129,.15), transparent 35%),
-                    linear-gradient(135deg, #052e2b 0%, #022c22 100%);
-                border:1px solid rgba(255,255,255,.08);
-                box-shadow:0 15px 40px rgba(0,0,0,.35);
-            ">
-
-            <div style="position:relative; z-index:2; padding:2rem; width:100%;">
-
-                <div style="
-                    width:70px;
-                    height:70px;
-                    border-radius:20px;
-                    background:rgba(255,255,255,.06);
-                    display:flex;
-                    align-items:center;
-                    justify-content:center;
-                    font-size:1.8rem;
-                    margin-bottom:2rem;
-                    border:1px solid rgba(255,255,255,.08);
-                ">
-                    🌿
-                </div>
-
-                <div style="
-                    color:#34d399;
-                    font-size:.78rem;
-                    letter-spacing:2px;
-                    text-transform:uppercase;
-                    margin-bottom:.8rem;
-                ">
-                    Edición #05
-                </div>
-
-                <div style="
-                    color:white;
-                    font-size:2rem;
-                    font-weight:700;
-                    line-height:1.1;
-                    margin-bottom:1rem;
-                ">
-                    Horizontes Vivos
-                </div>
-
-                <div style="
-                    color:rgba(255,255,255,.72);
-                    font-size:.95rem;
-                    line-height:1.7;
-                    margin-bottom:1.7rem;
-                ">
-                    Nuevas voces, identidades y futuros posibles.
-                </div>
-
-                <div style="
-                    display:inline-flex;
-                    align-items:center;
-                    gap:.6rem;
-                    background:#34d399;
-                    color:black;
-                    padding:.85rem 1.2rem;
-                    border-radius:14px;
-                    font-size:.9rem;
-                    font-weight:600;
-                ">
-                    Ver revista →
-                </div>
-
-            </div>
-        </a>
-
-    </div>
-
-</section>
+        </section>
 
         {{-- ARTÍCULOS + SIDEBAR --}}
         <section class="articles">
