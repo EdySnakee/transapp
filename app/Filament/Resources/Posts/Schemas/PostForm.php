@@ -18,31 +18,41 @@ class PostForm
         return $schema
             ->components([
             Select::make('user_id')
-            ->relationship('user', 'name')
-            ->required()
-            ->searchable(),
+                ->label('Autor')
+                ->relationship('user', 'name')
+                ->required()
+                ->searchable(),
             Select::make('category_id')
-            ->relationship('category', 'name')
-            ->searchable(),
+                ->label('Categoría')
+                ->relationship('category', 'name')
+                ->searchable(),
             Select::make('tags')
-            ->relationship('tags', 'name')
-            ->multiple()
-            ->preload(),
+                ->label('Etiquetas')
+                ->relationship('tags', 'name')
+                ->multiple()
+                ->preload(),
             TextInput::make('title')
-            ->required(),
+                ->label('Título')
+                ->required(),
             TextInput::make('slug')
-            ->required(),
+                ->label('Slug / URL')
+                ->required(),
             Textarea::make('excerpt')
-            ->columnSpanFull(),
+                ->label('Resumen / Extracto')
+                ->columnSpanFull(),
             RichEditor::make('content')
-            ->required()
-            ->columnSpanFull(),
+                ->label('Contenido')
+                ->required()
+                ->columnSpanFull(),
             FileUpload::make('image')
-            ->image()
-            ->columnSpanFull(),
+                ->label('Imagen de portada')
+                ->image()
+                ->columnSpanFull(),
             Toggle::make('is_published')
-            ->required(),
-            DateTimePicker::make('published_at'),
+                ->label('Publicado')
+                ->required(),
+            DateTimePicker::make('published_at')
+                ->label('Fecha de publicación'),
         ]);
     }
 }

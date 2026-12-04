@@ -29,8 +29,14 @@ class AdminPanelProvider extends PanelProvider
             ->id('admin')
             ->path('admin')
             ->login()
+            ->homeUrl('/')
+            ->brandName('Translúcido')
+            ->brandLogo(asset('images/marca/logo_translucido.png'))
+            ->brandLogoHeight('3.5rem')
+            ->favicon(asset('images/marca/logo_translucido.png'))
             ->colors([
-                'primary' => Color::Amber,
+                'primary' => '#60A5FA', // Azul Translúcido
+                'danger' => '#f9a8e4',  // Rosa Translúcido
             ])
             ->discoverResources(in: app_path('Filament/Resources'), for: 'App\Filament\Resources')
             ->discoverPages(in: app_path('Filament/Pages'), for: 'App\Filament\Pages')
@@ -42,6 +48,14 @@ class AdminPanelProvider extends PanelProvider
                 AccountWidget::class,
                 FilamentInfoWidget::class,
             ])
+            ->renderHook(
+                \Filament\View\PanelsRenderHook::STYLES_AFTER,
+                fn(): string => '<link rel="stylesheet" href="' . asset('css/admin.css') . '?v=' . time() . '">'
+            )
+            ->renderHook(
+                \Filament\View\PanelsRenderHook::AUTH_LOGIN_FORM_AFTER,
+                fn(): string => '<div class="back-to-home-container"><a href="/" class="back-to-home-link">Regresar a la revista</a></div>'
+            )
             ->plugins([
                 FilamentShieldPlugin::make(),
             ])

@@ -12,8 +12,10 @@ class TagForm
         return $schema
             ->components([
                 TextInput::make('name')
+                    ->label('Nombre')
                     ->required(),
                 TextInput::make('slug')
+                    ->label('Slug / URL')
                     ->required(),
             ]);
     }

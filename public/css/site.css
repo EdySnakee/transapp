@@ -217,6 +217,7 @@ img {
 .hero-title span {
     background: linear-gradient(135deg, var(--color-brand-pink), var(--color-trans-blue));
     -webkit-background-clip: text;
+    background-clip: text;
     -webkit-text-fill-color: transparent;
 }
 
@@ -623,6 +624,116 @@ img {
     text-align: center;
 }
 
+/* --- BANNER PRIDE / BOLETOS ENHANCED --- */
+.banner-highlight {
+    background: radial-gradient(circle at top right, rgba(134, 15, 15, 0.596), transparent 60%), 
+                radial-gradient(circle at bottom left, rgba(59, 130, 246, 0.2), transparent 60%), 
+                linear-gradient(135deg, #0D0D16 0%, #151522 100%);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-xl);
+    padding: 3rem;
+    margin: 4rem 0;
+    position: relative;
+    overflow: hidden;
+    box-shadow: var(--shadow-soft);
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 4rem;
+    align-items: center;
+}
+
+.banner-content {
+    position: relative;
+    z-index: 2;
+    text-align: left;
+}
+
+.banner-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    font-size: 0.75rem;
+    font-weight: 800;
+    color: white;
+    background: rgba(255,255,255,0.05);
+    padding: 0.5rem 1rem;
+    border-radius: 999px;
+    border: 1px solid rgba(255,255,255,0.1);
+}
+
+.banner-eyebrow .dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #25D366;
+    box-shadow: 0 0 10px #25D366;
+    animation: pulse-green 2s infinite;
+}
+
+@keyframes pulse-green {
+    0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.7); }
+    70% { transform: scale(1); box-shadow: 0 0 0 10px rgba(37, 211, 102, 0); }
+    100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); }
+}
+
+.banner-title {
+    font-family: 'Fraunces', serif;
+    font-size: 3.5rem;
+    margin-bottom: 1.5rem;
+    line-height: 1.1;
+    color: white;
+}
+
+.banner-title span {
+    background: linear-gradient(90deg, var(--color-trans-pink), #FFD93D, var(--color-trans-blue));
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.banner-text {
+    font-size: 1.1rem;
+    line-height: 1.7;
+    color: var(--color-text-muted);
+    margin-bottom: 2.5rem;
+}
+
+.banner-poster-wrapper {
+    position: relative;
+    z-index: 2;
+}
+
+.banner-poster {
+    width: 100%;
+    border-radius: var(--radius-lg);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+    border: 1px solid rgba(255,255,255,0.1);
+    transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.banner-poster:hover {
+    transform: scale(1.02) rotate(1deg);
+}
+
+@media (max-width: 960px) {
+    .banner-highlight {
+        grid-template-columns: 1fr;
+        padding: 3rem 2rem;
+        text-align: center;
+        gap: 3rem;
+    }
+    
+    .banner-content {
+        text-align: center;
+    }
+    
+    .banner-title {
+        font-size: 2.8rem;
+    }
+}
+
 /* FOOTER -------------------------------------------------- */
 
 .site-footer {
@@ -684,6 +795,20 @@ img {
 
     .nav {
         display: none;
+        flex-direction: column;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background: rgba(6, 6, 10, 0.98);
+        backdrop-filter: blur(18px);
+        padding: 24px;
+        border-bottom: 1px solid var(--color-border);
+        box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    }
+
+    .nav.is-open {
+        display: flex;
     }
 
     .nav-toggle {

@@ -3,7 +3,13 @@
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
-    return view('home');
+    $recentPosts = \App\Models\Post::with(['user', 'category'])
+        ->where('is_published', true)
+        ->latest('published_at')
+        ->take(4)
+        ->get();
+
+    return view('home', compact('recentPosts'));
 })->name('home');
 
 Route::get('/blog', function () {
@@ -29,3 +35,5 @@ Route::get('/calendario', function () {
 Route::get('/neidan', function () {
     return view('neidan');
 })->name('neidan');
+
+Route::redirect('/login', '/admin/login')->name('login');

@@ -22,6 +22,16 @@ class PostResource extends Resource
 
     protected static ?string $recordTitleAttribute = 'title';
 
+    public static function getModelLabel(): string
+    {
+        return 'Artículo';
+    }
+
+    public static function getPluralModelLabel(): string
+    {
+        return 'Artículos';
+    }
+
     public static function form(Schema $schema): Schema
     {
         return PostForm::configure($schema);

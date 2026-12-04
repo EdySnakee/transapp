@@ -14,12 +14,16 @@ class CategoryForm
         return $schema
             ->components([
                 TextInput::make('name')
+                    ->label('Nombre')
                     ->required(),
                 TextInput::make('slug')
+                    ->label('Slug / URL')
                     ->required(),
                 Textarea::make('description')
+                    ->label('Descripción')
                     ->columnSpanFull(),
                 Toggle::make('is_visible')
+                    ->label('Visible')
                     ->required(),
             ]);
     }
